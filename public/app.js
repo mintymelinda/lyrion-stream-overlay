@@ -1,7 +1,7 @@
 (() => {
   const byId = (id) => document.getElementById(id);
   const state = { server: "", player: "", track: null, receivedAt: 0 };
-  const params = window.location.pathname.split("/").filter(Boolean);
+  const params = window.LyrionRoute.parsePath(window.location.pathname);
   const requestedServer = params[0] || "";
   const requestedPlayer = params[1] || "";
   const DEFAULT_POLL_MS = 500;
