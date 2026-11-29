@@ -19,3 +19,10 @@ test("overlay paths retain already normalized player keys", () => {
 test("malformed percent encoding does not crash path parsing", () => {
   assert.deepEqual(parsePath("/Lyrion/JSPlayer%ZZ"), ["Lyrion", ""]);
 });
+
+test("overlay paths normalize the LyrionJS Chrome on Windows player URL", () => {
+  assert.deepEqual(parsePath("/BigStorageParty/LyrionJS%20Chrome%20on%20Windows"), [
+    "BigStorageParty",
+    "LyrionJS-Chrome-on-Windows",
+  ]);
+});
