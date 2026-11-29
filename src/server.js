@@ -32,6 +32,17 @@ function sendOverlay(response) {
 
 async function handle(request, response) {
   const url = new URL(request.url, "http://localhost");
+  if (url.pathname === "/favicon.ico") {
+    fs.readFile(path.join(publicDir, "favicon.svg"), (error, contents) => {
+      if (error) {
+        response.writeHead(404).end("Not found");
+        return;
+      }
+      response.writeHead(200, { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" });
+      response.end(contents);
+    });
+    return;
+  }
   if (url.pathname === "/health") return sendJson(response, 200, { status: "ok" });
   if (url.pathname === "/api/config") return sendJson(response, 200, { browserPollIntervalMs: config.browserPollIntervalMs });
   if (url.pathname === "/api/servers") return sendJson(response, 200, registry.list());
